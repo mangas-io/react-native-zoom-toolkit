@@ -296,7 +296,7 @@ const GalleryGestureHandler = ({
   const pan = Gesture.Pan()
     .withTestId('pan')
     .maxPointers(1)
-    .minVelocity(100)
+    .minDistance(10)
     .enabled(gesturesEnabled && enablePanGestureByDoubleTap)
     .onStart((e) => {
       cancelAnimation(translate.x);
@@ -408,7 +408,7 @@ const GalleryGestureHandler = ({
     .withTestId('tap')
     .enabled(gesturesEnabled)
     .numberOfTaps(1)
-    .maxDuration(250)
+    .maxDuration(500)
     .onEnd((event) => {
       const gallerySize = {
         width: rootSize.width.value,
@@ -454,6 +454,7 @@ const GalleryGestureHandler = ({
     .enabled(gesturesEnabled && zoomEnabled)
     .numberOfTaps(2)
     .maxDuration(250)
+    .maxDelay(250)
     .onStart(onDoubleTapStart)
     .onEnd(onDoubleTapEnd);
 
