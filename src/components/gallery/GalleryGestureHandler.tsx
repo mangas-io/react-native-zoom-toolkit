@@ -226,8 +226,15 @@ const GalleryGestureHandler = ({
       width: rootSize.width.value,
       height: rootSize.height.value,
     }),
-    () => reset(0, 0, minScale, false),
-    [rootSize]
+    (val, prev) => {
+      // rootSize est un objet recréé à chaque render du provider : dépendre de
+      // l'objet lui-même re-déclenchait la réaction à chaque re-render et
+      // tuait l'animation du double-tap (upstream issue #133). On ne reset
+      // donc que sur un vrai changement de dimensions.
+      if (prev && val.width === prev.width && val.height === prev.height) return;
+      reset(0, 0, minScale, false);
+    },
+    [rootSize.width, rootSize.height]
   );
 
   const onGestureEndWrapper = () => {
